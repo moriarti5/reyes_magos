@@ -52,7 +52,7 @@
   .card{position:relative;padding-top:58px}
   .back{position:absolute;top:14px;left:14px;margin:0;padding:6px 12px;font-size:.85rem}
   .reyes{position:fixed;left:0;right:0;bottom:1vh;height:130px;z-index:20;pointer-events:none;overflow:hidden}
-  .caravana{position:absolute;bottom:0;display:flex;gap:18px;animation:cruzar 4s linear forwards}
+  .caravana{position:absolute;bottom:0;display:flex;gap:18px;animation:cruzar 6s linear forwards}
   @keyframes cruzar{from{left:-360px}to{left:100%}}
   .rey{position:relative;width:90px;height:110px;animation:trote .5s ease-in-out infinite alternate}
   .rey:nth-child(2){animation-delay:.15s}.rey:nth-child(3){animation-delay:.3s}
@@ -71,7 +71,7 @@
 
 <script>
 // ✏️ PERSONALIZA AQUÍ
-const NOMBRES = "Mamá y Enzo";          // p.ej. "Laura y Pablo"
+const NOMBRES = "Judith y Enzo";          // p.ej. "Laura y Pablo"
 const FIRMA = "Con todo nuestro cariño, Melchor, Gaspar y Baltasar";  // tu firma
 const DETALLE_FINAL = "Válido para dos personas · mismo centro · misma sala";
 
@@ -211,7 +211,7 @@ function reward(txt){
   const d = CODE[cur-1]; got = Math.max(got, cur);
   const m=document.getElementById('m');
   m.className='msg'; m.innerHTML = `✅ ${txt} Vuestro número es el <b>${d}</b> 🔢`;
-  timer=setTimeout(next, 2000);
+  timer=setTimeout(next, 4000);
 }
 const PELIS = [
   {e:'🦁 👑', ok:['el rey leon','rey leon']},
@@ -235,7 +235,7 @@ function unlock(){
   if(v===CODE.join('')){
     const lk=document.getElementById('lk'); lk.textContent='🔓'; lk.classList.add('open');
     m.className='msg'; m.textContent='¡Clic! El candado se abre… ¡y alguien viene de Oriente! ✨';
-    reyes(); timer=setTimeout(()=>{document.querySelector(".reyes")?.remove();next()}, 4000);
+    reyes(); timer=setTimeout(()=>{document.querySelector(".reyes")?.remove();next()}, 5000);
   } else { m.className='msg err'; m.textContent='El candado no se abre… revisad el orden.'; }
 }
 function reyes(){
